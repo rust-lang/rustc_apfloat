@@ -21,6 +21,6 @@ jobs:
       - name: Install Rust (rustup)
         run: rustup update nightly --no-self-update && rustup default nightly
       - name: Run release-plz
-        uses: release-plz/action@v0.5
+        uses: release-plz/action@657f8e1af14ddd2a742c9aa156dcf4074329f273 # v0.5.150
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
