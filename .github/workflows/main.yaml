@@ -29,7 +29,7 @@ jobs:
         rustup default nightly
         sudo apt-get install -y llvm  # Needed to build the C++ APFloat
     # This should also cache LLVM since it downloads to `target/llvm-downloads`
-    - uses: Swatinem/rust-cache@v2
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       with:
         key: ${{ matrix.target }}
 
@@ -61,7 +61,7 @@ jobs:
         echo "MSRV=$msrv" >> "$GITHUB_ENV"
     - name: Install Rust
       run: rustup update "$MSRV" --no-self-update && rustup default "$MSRV"
-    - uses: Swatinem/rust-cache@v2
+    - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
     - run: |
         # strip the fuzz crate that uses a newer edition
         sed -i '/members =/d' Cargo.toml
