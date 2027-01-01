@@ -23,6 +23,8 @@ jobs:
             os: ubuntu-24.04
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
     - name: Install Dependencies
       run: |
         rustup update nightly --no-self-update
@@ -52,6 +54,8 @@ jobs:
       RUSTFLAGS: # No need to check warnings on old MSRV, unset `-Dwarnings`
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
     - run: |
         msrv="$(
           cargo metadata --no-deps --format-version 1 |
@@ -73,6 +77,8 @@ jobs:
     timeout-minutes: 10
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
     - name: Install Rust
       run: rustup update stable --no-self-update && rustup default stable && rustup component add rustfmt
     - run: cargo fmt --check
